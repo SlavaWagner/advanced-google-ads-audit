@@ -18,7 +18,7 @@
 
 **Advanced Google Ads Audit (High Ticket Lead Gen)** is an autonomous AI agent system designed to check and audit Google Ads accounts against battle-tested High-Ticket Lead Generation Standard Operating Procedures (SOPs).
 
-It connects via the **Google Ads API (v24)** using Google Cloud OAuth2 credentials, retrieves live campaign structures, conversion goals, bid strategies, RSA/PMax assets, and negative keyword lists, and evaluates percentage compliance for each strategy SOP.
+It connects via the **Google Ads API (v26)** using Google Cloud OAuth2 credentials, retrieves live campaign structures, conversion goals, bid strategies, RSA/PMax assets, and negative keyword lists, and evaluates percentage compliance for each strategy SOP.
 
 ---
 
@@ -31,7 +31,7 @@ It connects via the **Google Ads API (v24)** using Google Cloud OAuth2 credentia
 </p>
 
 ```
- [Google Ads Account (API v24)]
+ [Google Ads Account (API v26)]
                │
                ▼
  ┌─────────────────────────────────────────────────────────┐
@@ -71,22 +71,41 @@ The Audit Agent evaluates live account configurations against 11 proprietary Sta
 
 ---
 
-## Installation & Setup
+## Installation & Setup (Google Ads API v26)
 
-### 1. Install Globally via npm
+> [!NOTE]
+> **No Developer Token Required:** Google officially retired Google Ads API Developer Tokens on **September 9, 2026**. Neither a Developer Token nor a Google Ads Manager Account (MCC) is required to connect to the Google Ads API (`v26`).
+
+### 1. Google Cloud Console & OAuth Consent Screen Setup
+1. **Create or select a Google Cloud Project** at [Google Cloud Console](https://console.cloud.google.com/).
+2. **Enable the Google Ads API**: Go to **APIs & Services > Library**, search for **Google Ads API**, and click **Enable**.
+3. **Select an API Access Tier** in **Google Cloud Console > Google Ads API > Overview**:
+   - **Test Access** *(automatic)*: 15,000 operations/day on test accounts.
+   - **Explorer Access**: 2,880 operations/day on live accounts *(usually auto-approved)*.
+   - **Basic Access**: 15,000 operations/day on live accounts *(requires Google Cloud brand verification)*.
+   - **Standard Access**: Unlimited operations/day.
+4. **Configure the OAuth Consent Screen** under **Google Auth Platform** (**Branding / Audience / Data Access**):
+   - Choose **External** or **Internal**, enter your App Name and contact emails.
+   - Under **Data Access**, add the scope `https://www.googleapis.com/auth/adwords`.
+   - If using **External** in **Testing** status, add your Google Ads email as a **Test User** under **Audience**.
+5. **Create an OAuth 2.0 Client ID** under **Google Auth Platform > Clients** (or **APIs & Services > Credentials**):
+   - Choose **Desktop app**, or **Web application** with Authorized redirect URI `http://localhost:8085`.
+   - Copy your **Client ID** (`clientId`) and **Client Secret** (`clientSecret`).
+
+### 2. Install Globally via npm
 ```bash
 npm install -g advanced-google-ads-audit
 ```
 
-### 2. Clone Repository & Install Dependencies
+### 3. Clone Repository & Install Dependencies
 ```bash
 git clone https://github.com/SlavaWagner/advanced-google-ads-audit.git
 cd advanced-google-ads-audit
 npm install
 ```
 
-### 3. Setup Google Ads Credentials
-Run the interactive setup assistant to configure OAuth2 credentials and authenticate your account on port 8085:
+### 4. Setup Google Ads Credentials
+Run the interactive setup assistant to configure your `customerId` (plus optional `loginCustomerId` only when using an MCC) and Google Cloud OAuth 2.0 credentials on port `8085` — no Developer Token needed:
 ```bash
 advanced-google-ads-audit setup
 ```
@@ -101,10 +120,10 @@ All commands are executed inside the Google Antigravity CLI (`agy`):
 
 | Command | Description |
 | :--- | :--- |
-| `advanced-google-ads-audit audit`<br>*(Alias: `checkup`)* | Runs the complete account checkup: pulls campaigns, bidding strategies, and assets via Google Ads API v24, benchmarks them against all 11 Strategy SOPs, and outputs detailed JSON and Markdown reports. |
+| `advanced-google-ads-audit audit`<br>*(Alias: `checkup`)* | Runs the complete account checkup: pulls campaigns, bidding strategies, and assets via Google Ads API v26, benchmarks them against all 11 Strategy SOPs, and outputs detailed JSON and Markdown reports. |
 | `advanced-google-ads-audit agent list` | Lists all registered persistent audit agents with roles, prompts, and descriptions. |
 | `advanced-google-ads-audit refresh-token` | Manually refreshes the OAuth2 Access Token for the Google Ads API. |
-| `advanced-google-ads-audit setup` | Interactive configuration assistant for Google Ads API credentials (Customer ID, Client ID, Client Secret, Developer Token) and OAuth2 authorization. |
+| `advanced-google-ads-audit setup` | Interactive configuration assistant for Google Ads API v26 credentials (Customer ID, optional Login Customer ID, Google Cloud OAuth2 Client ID & Client Secret — no Developer Token required) and OAuth2 authorization. |
 
 ### Dedicated Strategy CLI Commands
 

@@ -135,33 +135,28 @@ program
         default: current.customerId
       });
 
+      const loginCustomerId = await input({
+        message: 'Manager Login Customer ID (MCC, optional - press Enter to skip):',
+        default: current.loginCustomerId || ''
+      });
+
       const clientId = await input({
-        message: 'Google Ads Client ID:',
+        message: 'Google Cloud OAuth2 Client ID:',
         default: current.clientId
       });
 
       const clientSecret = await input({
-        message: 'Google Ads Client Secret:',
+        message: 'Google Cloud OAuth2 Client Secret:',
         default: current.clientSecret
-      });
-
-      const developerToken = await input({
-        message: 'Google Ads Developer Token (MCC):',
-        default: current.developerToken
-      });
-
-      const loginCustomerId = await input({
-        message: 'Manager Login Customer ID (Optional):',
-        default: current.loginCustomerId || ''
       });
 
       const updatedConfig = {
         ...current,
         customerId,
+        loginCustomerId,
         clientId,
         clientSecret,
-        developerToken,
-        loginCustomerId
+        googleAdsVersion: current.googleAdsVersion || 'v26'
       };
       saveConfig(updatedConfig);
 

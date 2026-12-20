@@ -8,11 +8,10 @@ const CONFIG_PATH = path.resolve(__dirname, '../config.json');
 
 const DEFAULT_CONFIG = {
   customerId: '',
-  developerToken: '',
   clientId: '',
   clientSecret: '',
   refreshToken: '',
-  googleAdsVersion: 'v24',
+  googleAdsVersion: 'v26',
   loginCustomerId: '',
   accessToken: '',
   tokenExpiry: 0,

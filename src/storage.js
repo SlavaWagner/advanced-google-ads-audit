@@ -11,7 +11,7 @@ const DEFAULT_AGENTS = {
   auditor: {
     name: 'auditor',
     role: 'Advanced Google Ads Audit Agent (High Ticket Lead Gen)',
-    description: 'Queries the Google Ads API (v24), fetches live campaign & asset structures, evaluates percentage compliance against 11 strategy SOPs, and outputs an actionable audit report.',
+    description: 'Queries the Google Ads API (v26), fetches live campaign & asset structures, evaluates percentage compliance against 11 strategy SOPs, and outputs an actionable audit report.',
     systemPrompt: 'You are the official Advanced Google Ads Audit Agent for High Ticket Lead Gen. You analyze live account data and produce comprehensive strategy compliance checkups.',
     skills: ['FetchAdsSkill', 'LLMGenerateSkill'],
     model: 'antigravity'

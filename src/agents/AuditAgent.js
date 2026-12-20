@@ -72,7 +72,8 @@ export default class AuditAgent extends BaseAgent {
     this.log(`==================================================`);
     this.log(`[START] ADVANCED GOOGLE ADS ACCOUNT AUDIT (High Ticket Lead Gen)`);
     this.log(`Customer ID: ${config.customerId || 'Demo Mode'}`);
-    this.log(`Google Ads API Version: ${config.googleAdsVersion || 'v24'}`);
+    const apiVersion = config.googleAdsVersion || 'v26';
+    this.log(`Google Ads API Version: ${apiVersion}`);
     this.log(`==================================================`);
 
     const strategies = this.loadStrategies();
@@ -81,14 +82,14 @@ export default class AuditAgent extends BaseAgent {
     let rsaAds = [];
     let pmaxGroups = [];
 
-    // Step 1: Fetch live data via Google Ads API v24 if credentials are present
+    // Step 1: Fetch live data via Google Ads API v26 if credentials are present
     if (accessToken && config.customerId) {
       try {
-        this.log('Fetching active Responsive Search Ads (RSAs) via Google Ads API v24...');
+        this.log(`Fetching active Responsive Search Ads (RSAs) via Google Ads API ${apiVersion}...`);
         rsaAds = await fetchActiveAds(config, accessToken);
         this.log(`Fetched ${rsaAds.length} active RSAs from Google Ads.`);
 
-        this.log('Fetching active Performance Max (PMax) Asset Groups via Google Ads API v24...');
+        this.log(`Fetching active Performance Max (PMax) Asset Groups via Google Ads API ${apiVersion}...`);
         pmaxGroups = await fetchActivePMaxAssetGroups(config, accessToken);
         this.log(`Fetched ${pmaxGroups.length} active PMax Asset Groups from Google Ads.`);
       } catch (err) {

@@ -9,12 +9,15 @@ import axios from 'axios';
 function getHeaders(config, accessToken) {
   const headers = {
     'Content-Type': 'application/json',
-    'developer-token': config.developerToken,
     'Authorization': `Bearer ${accessToken}`
   };
 
-  if (config.loginCustomerId) {
-    headers['login-customer-id'] = config.loginCustomerId.replace(/-/g, '');
+  if (config.developerToken && config.developerToken.trim()) {
+    headers['developer-token'] = config.developerToken.trim();
+  }
+
+  if (config.loginCustomerId && config.loginCustomerId.trim()) {
+    headers['login-customer-id'] = config.loginCustomerId.replace(/-/g, '').trim();
   }
 
   return headers;
@@ -28,7 +31,7 @@ function getHeaders(config, accessToken) {
  */
 export async function fetchActiveAds(config, accessToken) {
   const customerId = config.customerId.replace(/-/g, '');
-  const url = `https://googleads.googleapis.com/${config.googleAdsVersion}/customers/${customerId}/googleAds:searchStream`;
+  const url = `https://googleads.googleapis.com/${config.googleAdsVersion || 'v26'}/customers/${customerId}/googleAds:searchStream`;
   
   const query = `
     SELECT 
@@ -98,7 +101,7 @@ export async function fetchActiveAds(config, accessToken) {
  */
 export async function createAdGroupAd(config, accessToken, payload) {
   const customerId = config.customerId.replace(/-/g, '');
-  const url = `https://googleads.googleapis.com/${config.googleAdsVersion}/customers/${customerId}/adGroupAds:mutate`;
+  const url = `https://googleads.googleapis.com/${config.googleAdsVersion || 'v26'}/customers/${customerId}/adGroupAds:mutate`;
 
   try {
     const response = await axios.post(url, payload, {
@@ -120,7 +123,7 @@ export async function createAdGroupAd(config, accessToken, payload) {
  */
 export async function fetchKeywordIdeas(config, accessToken, seedKeyword) {
   const customerId = config.customerId.replace(/-/g, '');
-  const url = `https://googleads.googleapis.com/${config.googleAdsVersion}/customers/${customerId}:generateKeywordIdeas`;
+  const url = `https://googleads.googleapis.com/${config.googleAdsVersion || 'v26'}/customers/${customerId}:generateKeywordIdeas`;
 
   const payload = {
     language: 'languageConstants/1001', // German
@@ -165,7 +168,7 @@ export async function fetchKeywordIdeas(config, accessToken, seedKeyword) {
  */
 export async function fetchActivePMaxAssetGroups(config, accessToken) {
   const customerId = config.customerId.replace(/-/g, '');
-  const url = `https://googleads.googleapis.com/${config.googleAdsVersion}/customers/${customerId}/googleAds:searchStream`;
+  const url = `https://googleads.googleapis.com/${config.googleAdsVersion || 'v26'}/customers/${customerId}/googleAds:searchStream`;
   
   const query = `
     SELECT 
@@ -242,7 +245,7 @@ export async function fetchActivePMaxAssetGroups(config, accessToken) {
  */
 export async function createPMaxAssetGroup(config, accessToken, campaignResourceName, finalUrl, headlines, longHeadlines, descriptions, sourceImageResourceNames = [], customGroupName = null) {
   const customerId = config.customerId.replace(/-/g, '');
-  const url = `https://googleads.googleapis.com/${config.googleAdsVersion}/customers/${customerId}/googleAds:mutate`;
+  const url = `https://googleads.googleapis.com/${config.googleAdsVersion || 'v26'}/customers/${customerId}/googleAds:mutate`;
 
   // Step 1: Create all text assets in ONE request
   const textAssetOperations = [
